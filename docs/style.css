@@ -47,9 +47,8 @@ header.band { background: var(--deep); color: #fff; display: grid; grid-template
 .by { margin-top: 8px; font-size: 14px; }
 .by a { color: #cfe2f5; }
 .by a:hover { color: #fff; }
-header dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+header dl { display: grid; gap: 16px; }
 header dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-header dl .wide { grid-column: 1 / -1; }
 header dd { font-size: clamp(26px, 3vw, 38px); line-height: 1.1; font-weight: 650; font-variant-numeric: tabular-nums; }
 header dt { font-size: 15px; color: #cfe2f5; }
 
