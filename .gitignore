@@ -1,0 +1,17 @@
+# Allow-list: everything is ignored unless named below.
+# Scripts (tools/), working notes, data, and source graphics stay private.
+# To publish a new file, add a "!" line for it here, after checking that it holds nothing private.
+*
+!*/
+
+!.gitignore
+!.gitattributes
+!README.md
+!docs/index.html
+!docs/style.css
+!docs/favicon.svg
+!docs/logo-light.svg
+!docs/periodic-table.svg
+!docs/data.js
+!docs/site.js
+!docs/.nojekyll

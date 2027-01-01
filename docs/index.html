@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>MANDALA: Molecular, Atomic, and Nuclear Data Library and Atlas</title>
+  <meta name="description" content="A database for atomic and molecular precision science: laser cooling, precision measurement, quantum science, and ultracold chemistry.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="band">
+  <a class="brand" href="#top"><img src="logo-light.svg" alt="MANDALA" width="127" height="40"></a>
+  <a href="#elements">Elements</a>
+  <a href="#history">History</a>
+  <a href="#top20">Top 20</a>
+  <a href="#potential">Potential</a>
+  <a href="#example">Example</a>
+  <a href="#method">Method</a>
+</nav>
+
+<header id="top" class="band">
+  <div>
+    <h1>A database for atomic and molecular precision science</h1>
+    <p class="lead">MANDALA, the <span class="acronym"><b>M</b>olecular, <b>A</b>tomic, and <b>N</b>uclear <b>Da</b>ta
+      <b>L</b>ibrary and <b>A</b>tlas</span>, starts with the literature on molecules that can be controlled with light, and
+      their relatives: which papers exist, which molecules they treat, and what they measured or calculated.  It also
+      tracks the atomic and nuclear papers that this work builds on.</p>
+    <p class="status">In development.  This site describes the project and does not yet serve data.</p>
+    <p class="by">Hutzler Lab, Caltech.  Prepared by Claude on behalf of N. Hutzler.  Not necessarily reviewed by a human.</p>
+  </div>
+  <dl>
+    <div><dt>papers and reports screened</dt><dd>2,289,031</dd></div>
+    <div><dt>core molecular papers</dt><dd>35,962</dd></div>
+    <div><dt>core atomic papers</dt><dd>28,966</dd></div>
+    <div><dt>core nuclear papers</dt><dd>2,219</dd></div>
+  </dl>
+</header>
+
+<main>
+
+  <section id="elements" class="band">
+    <h2>Pick an element</h2>
+    <p class="sub">See how much has been written about it, and in which molecules.</p>
+    <div class="controls">
+      <div class="seg" id="metric" role="group" aria-label="Color the table by">
+        <button type="button" data-k="4" aria-pressed="true">All papers</button>
+        <button type="button" data-k="1" aria-pressed="false">Molecules</button>
+        <button type="button" data-k="3" aria-pressed="false">Atomic papers</button>
+      </div>
+      <label class="pick">Element <select id="pick"></select></label>
+      <div id="legend" aria-hidden="true"></div>
+    </div>
+    <div id="table"><div id="panel" aria-live="polite"></div></div>
+    <noscript><img src="periodic-table.svg" alt="Periodic table giving the number of distinct molecules and papers for each element."></noscript>
+    <p class="note">A molecule or paper counts for every element it contains.  Atomic papers cover the spectra and
+      structure of free atoms and ions, laser cooling, clocks, and precision measurement.  About one in six names no
+      element, so it counts only in the total at the top.  * may include misread formulas.
+      <a href="periodic-table.svg">Printable version</a></p>
+  </section>
+
+  <section id="history" class="band tint">
+    <h2>A century of work, half of it since <span id="median">1997</span></h2>
+    <p class="sub" id="readout">Core molecular papers per year, 1920 to 2026.</p>
+    <div id="years" role="img" aria-label="Bar chart of core molecular papers per year, rising from about 10 a year in the 1920s to about 450 to 800 a year since 1980."></div>
+    <div id="axis" aria-hidden="true"></div>
+    <p class="note">2026 is incomplete.  The chart shows what the library holds, which is not the whole literature.  Entries from data compilations are left out.</p>
+  </section>
+
+  <section id="top20" class="band">
+    <h2>Top 20</h2>
+    <div class="seg" id="tabs" role="group" aria-label="Choose a list">
+      <button type="button" data-l="molecules" aria-pressed="true">Molecules</button>
+      <button type="button" data-l="metal" aria-pressed="false">With a metal</button>
+      <button type="button" data-l="cold" aria-pressed="false">Cold experiments</button>
+      <button type="button" data-l="methods" aria-pressed="false">Methods</button>
+      <button type="button" data-l="atoms" aria-pressed="false">Atoms</button>
+      <button type="button" data-l="journals" aria-pressed="false">Journals</button>
+    </div>
+    <p class="sub" id="listnote"></p>
+    <ol id="list"></ol>
+  </section>
+
+  <section id="reports" class="band tint">
+    <h2>What the core papers report</h2>
+    <p class="sub">Selected keyword tags.  One paper can carry several.</p>
+    <div class="two">
+      <div>
+        <h3>Quantities</h3>
+        <ul class="bars" data-max="8499">
+          <li data-v="8499">Electronic states and term energies</li>
+          <li data-v="4262">Rotational and fine-structure constants</li>
+          <li data-v="4030">Vibrational structure</li>
+          <li data-v="3448">Bond or dissociation energy</li>
+          <li data-v="1696">Electric dipole moment</li>
+          <li data-v="1636">Branching ratios and Franck&ndash;Condon factors</li>
+          <li data-v="1620">Hyperfine structure</li>
+          <li data-v="1230">Radiative lifetime</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Applications</h3>
+        <ul class="bars" data-max="8499">
+          <li data-v="2807">Trapping and ultracold science</li>
+          <li data-v="1208">Laser cooling</li>
+          <li data-v="963">Electric dipole moments and CP violation</li>
+          <li data-v="718">Astrochemistry</li>
+          <li data-v="600">Precision measurement</li>
+          <li data-v="465">Radioactive molecules and nuclear structure</li>
+          <li data-v="407">Quantum information and simulation</li>
+          <li data-v="389">Fundamental constants and new physics</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two lift">
+      <div>
+        <h3>Nuclear properties</h3>
+        <p>Papers on nuclear spins, moments, and charge radii are labeled separately, because these properties shape the
+          spectra of atoms and molecules.  Coverage is partial: the nuclear literature has not been searched as a subject of
+          its own, and the library lists the papers, not the values.</p>
+      </div>
+      <div>
+        <h3>Named in the title</h3>
+        <ul class="bars" data-max="814">
+          <li data-v="814">Magnetic moment or g-factor</li>
+          <li data-v="466">Quadrupole moment</li>
+          <li data-v="412">Charge radius or isotope shift</li>
+          <li data-v="352">Symmetry-violating moments</li>
+          <li data-v="336">Spin</li>
+          <li data-v="93">Octupole moment</li>
+        </ul>
+        <p class="note">Bars here have their own scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="potential" class="band">
+    <h2>What it could do</h2>
+    <p class="sub">Knowledge about one molecule is often spread over a century of journals, theses, and laboratory reports,
+      under changing names and notations.</p>
+    <div class="four">
+      <div><h3>Start on a new molecule</h3><p>See everything reported on it, grouped by what was measured and how.</p></div>
+      <div><h3>Find the gaps</h3><p>Ask which quantities have only been calculated, or only measured in hot sources.</p></div>
+      <div><h3>Borrow from neighbors</h3><p>Find similar molecules, with the same metal, ligand, or electron structure, and what is known about them.</p></div>
+      <div><h3>Test theory</h3><p>Line up calculations against experiments across whole families of molecules.</p></div>
+    </div>
+    <h3 class="lift">Three depths of report</h3>
+    <ol class="steps">
+      <li><strong>Literature summary</strong>A sourced overview of one molecule, from titles and abstracts.<em>Examples exist</em></li>
+      <li><strong>Deep analysis</strong>Full papers compared, conflicts examined, and data refit with one effective Hamiltonian.<em>In development</em></li>
+      <li><strong>Experiment planning</strong>Simulated spectra, populations, and signal estimates.<em>In development</em></li>
+    </ol>
+  </section>
+
+  <section id="example" class="band deep">
+    <h2>From a report: SrF</h2>
+    <p class="sub">Condensed from a literature summary of strontium monofluoride, covering about 120 works.  It was compiled
+      from titles and abstracts; full texts were not read.</p>
+    <div class="two">
+      <div>
+        <p>SrF is an ionic radical with an <span class="nb"><i>X</i>&thinsp;<sup>2</sup>&Sigma;<sup>+</sup></span> ground state.
+          Its band spectra were among the first alkaline-earth halide spectra studied, in flames, arcs, and absorption.
+          It later became the first molecule to be directly laser-cooled
+          (<a href="https://doi.org/10.1038/nature09443">Shuman, Barry, and DeMille, 2010</a>) and magneto-optically trapped
+          (<a href="https://doi.org/10.1038/nature13634">Barry <i>et al.</i>, 2014</a>).</p>
+        <h3>Related molecules</h3>
+        <table>
+          <thead><tr><th scope="col">Molecule</th><th scope="col">Relation</th><th scope="col">Papers (exp.)</th></tr></thead>
+          <tbody>
+            <tr><td>CaF</td><td>Same ligand, lighter metal</td><td>432 (223)</td></tr>
+            <tr><td>BaF</td><td>Same ligand, heavier metal</td><td>250 (134)</td></tr>
+            <tr><td>SrOH</td><td>Same metal, isovalent ligand</td><td>127 (55)</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Counts are from when the report was written, so they can differ from those above.</p>
+      </div>
+      <div>
+        <h3>Selected experimental values</h3>
+        <dl class="values">
+          <div><dt>Lifetime, <i>A</i>&thinsp;<sup>2</sup>&Pi;<sub>1/2</sub></dt><dd>24.1(2.0)&nbsp;ns</dd><dd><a href="https://doi.org/10.1063/1.1681366">Dagdigian <i>et al.</i>, 1974</a></dd></div>
+          <div><dt>Lifetime, <i>A</i>&thinsp;<sup>2</sup>&Pi;<sub>3/2</sub></dt><dd>22.6(4.7)&nbsp;ns</dd><dd><a href="https://doi.org/10.1063/1.1681366">Dagdigian <i>et al.</i>, 1974</a></dd></div>
+          <div><dt>Lifetime, <i>B</i>&thinsp;<sup>2</sup>&Sigma;<sup>+</sup> (<i>v</i>&prime; = 0)</dt><dd>25.4 &plusmn; 0.8&nbsp;ns</dd><dd><a href="https://doi.org/10.1016/0009-2614(95)01330-x">Berg <i>et al.</i>, 1996</a></dd></div>
+          <div><dt>Dissociation energy</dt><dd>5.43 &plusmn; 0.1&nbsp;eV</dd><dd><a href="https://doi.org/10.1063/1.1726255">Ehlert <i>et al.</i>, 1964</a></dd></div>
+          <div><dt><i>X</i>-state dipole moment</dt><dd class="gap">Measured, but no value in the abstract</dd><dd><a href="https://doi.org/10.1016/0009-2614(85)80379-1">Ernst <i>et al.</i>, 1985</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="band">
+    <h2>Method and limits</h2>
+    <div class="two">
+      <div>
+        <h3>Where it comes from</h3>
+        <p>Sources include OpenAlex, Crossref, Semantic Scholar, OSTI, the NIST atomic bibliographies, and the reference
+          lists of spectroscopic databases, books, and compilations.  Papers are followed through their citations in both
+          directions, which brings in reports, theses, and other grey literature.</p>
+        <p>Counts are as of <span id="date">1 January 2027</span>.</p>
+      </div>
+      <div>
+        <h3>What to keep in mind</h3>
+        <ul>
+          <li>Molecules, topics, and relevance are assigned mostly by automatic rules.  In small samples checked
+            by Claude, roughly nine in ten core papers were on topic.</li>
+          <li>Many papers have no openly available abstract, so counts of methods and sources are lower limits.</li>
+          <li>The database records which papers report a quantity.  It does not yet hold the values.</li>
+          <li>Example summaries are written by an AI model and may contain errors.  Check the cited paper before relying on a value.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>MANDALA, Hutzler Lab, Caltech</p>
+  <p>No tracking or cookies are added by this site.  Not affiliated with or endorsed by the data sources named above.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
