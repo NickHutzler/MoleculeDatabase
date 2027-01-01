@@ -14,10 +14,8 @@
   const LISTS = {
     molecules: "Core papers that name each molecule in the title, abstract, or a source database.",
     metal: "The same count, for molecules that contain a metal atom.",
-    cold: "Experimental core papers that mention a cold source: a jet, molecular beam, buffer gas, or trap.  Many abstracts name no source, so these are lower limits.",
     methods: "How experiments make, cool, or hold their molecules, from words in the title and abstract of experimental core papers.  Only about 4 in 10 name a method, so these are lower limits, and one paper can count for several.",
     atoms: "Core atomic papers on each element, in any charge state: spectroscopy, laser cooling, and precision measurement.",
-    journals: "Core molecular papers.  Meeting abstracts, preprints, and e-books are left out, and name variants are merged.",
     authors: "Core molecular papers in this library.  This is not a ranking of the field: the collection was started from the publication lists of selected authors, who are therefore covered best.  Only the first six authors of each paper are counted, and name variants are merged only when clear."
   };
   const $ = id => document.getElementById(id);
@@ -122,7 +120,7 @@
   const most = Math.max(...DATA.years.map(y => y[1])), base = $("readout").textContent;
   DATA.years.forEach(([y, n]) => {
     const col = el("i");
-    col.style.height = 88 * n / most + "%";  // headroom for the 2010 label
+    col.style.height = 100 * n / most + "%";
     $("years").append(col);
     if (y % 20 === 0) {
       const t = el("span", "", y);
@@ -130,9 +128,6 @@
       $("axis").append(t);
     }
   });
-  const mark = el("span", "mark", "2010: first laser cooling of a molecule (SrF)");
-  mark.style.right = 100 * (1 - 90.5 / DATA.years.length) + "%";
-  $("years").append(mark);
   let lit = null;
   $("years").addEventListener("pointermove", e => {
     const box = $("years").getBoundingClientRect();
@@ -148,10 +143,10 @@
 
   // Top 20
   const show = key => {
-    const rows = DATA.lists[key], isFormula = ["molecules", "metal", "cold"].includes(key);
+    const rows = DATA.lists[key], isFormula = ["molecules", "metal"].includes(key);
     const label = k => isFormula ? formula(k) : key === "atoms" ? NAMES[DATA.elements.findIndex(d => d[0] === k)] : k;
     $("listnote").textContent = LISTS[key];
-    $("list").className = "bars rank" + (key === "methods" || key === "journals" || key === "authors" ? " long" : "");
+    $("list").className = "bars rank" + (key === "methods" || key === "authors" ? " long" : "");
     $("list").replaceChildren(...rows.map(([k, n]) => bar(label(k), n, rows[0][1])));
   };
   $("tabs").addEventListener("click", e => {

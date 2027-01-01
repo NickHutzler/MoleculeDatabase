@@ -12,7 +12,7 @@
 <body>
 
 <nav class="band">
-  <a class="brand" href="#top"><img src="logo-light.svg" alt="MANDALA" width="127" height="40"></a>
+  <a class="brand" href="#top"><img src="logo-light.svg" alt="MANDALA" width="172" height="54"></a>
   <a href="#elements">Elements</a>
   <a href="#history">History</a>
   <a href="#top20">Top 20</a>
@@ -74,10 +74,8 @@
     <div class="seg" id="tabs" role="group" aria-label="Choose a list">
       <button type="button" data-l="molecules" aria-pressed="true">Molecules</button>
       <button type="button" data-l="metal" aria-pressed="false">With a metal</button>
-      <button type="button" data-l="cold" aria-pressed="false">Cold experiments</button>
       <button type="button" data-l="methods" aria-pressed="false">Methods</button>
       <button type="button" data-l="atoms" aria-pressed="false">Atoms</button>
-      <button type="button" data-l="journals" aria-pressed="false">Journals</button>
     </div>
     <p class="sub" id="listnote"></p>
     <ol id="list"></ol>
@@ -149,15 +147,15 @@
     <h3 class="lift">Three depths of report</h3>
     <ol class="steps">
       <li><strong>Literature summary</strong>A sourced overview of one molecule, from titles and abstracts.<em>Examples exist</em></li>
-      <li><strong>Deep analysis</strong>Full papers compared, conflicts examined, and data refit with one effective Hamiltonian.<em>In development</em></li>
-      <li><strong>Experiment planning</strong>Simulated spectra, populations, and signal estimates.<em>In development</em></li>
+      <li><strong>Deep analysis</strong>Full papers compared, conflicts examined, and data refit with one effective Hamiltonian.<em>Examples exist</em></li>
+      <li><strong>Experiment planning</strong>Simulated spectra, populations, and signal estimates.<em>Examples exist</em></li>
     </ol>
   </section>
 
   <section id="example" class="band deep">
     <h2>From a report: SrF</h2>
-    <p class="sub">Condensed from a literature summary of strontium monofluoride, covering about 120 works.  It was compiled
-      from titles and abstracts; full texts were not read.</p>
+    <p class="sub">Condensed from a literature summary of strontium monofluoride, covering about 120 works.  The summary was
+      compiled from titles and abstracts.  The values were read from the papers themselves.</p>
     <div class="two">
       <div>
         <p>SrF is an ionic radical with an <span class="nb"><i>X</i>&thinsp;<sup>2</sup>&Sigma;<sup>+</sup></span> ground state.
@@ -165,6 +163,8 @@
           It later became the first molecule to be directly laser-cooled
           (<a href="https://doi.org/10.1038/nature09443">Shuman, Barry, and DeMille, 2010</a>) and magneto-optically trapped
           (<a href="https://doi.org/10.1038/nature13634">Barry <i>et al.</i>, 2014</a>).</p>
+      </div>
+      <div>
         <h3>Related molecules</h3>
         <table>
           <thead><tr><th scope="col">Molecule</th><th scope="col">Relation</th><th scope="col">Papers (exp.)</th></tr></thead>
@@ -176,17 +176,26 @@
         </table>
         <p class="note">Counts are from when the report was written, so they can differ from those above.</p>
       </div>
-      <div>
-        <h3>Selected experimental values</h3>
-        <dl class="values">
-          <div><dt>Lifetime, <i>A</i>&thinsp;<sup>2</sup>&Pi;<sub>1/2</sub></dt><dd>24.1(2.0)&nbsp;ns</dd><dd><a href="https://doi.org/10.1063/1.1681366">Dagdigian <i>et al.</i>, 1974</a></dd></div>
-          <div><dt>Lifetime, <i>A</i>&thinsp;<sup>2</sup>&Pi;<sub>3/2</sub></dt><dd>22.6(4.7)&nbsp;ns</dd><dd><a href="https://doi.org/10.1063/1.1681366">Dagdigian <i>et al.</i>, 1974</a></dd></div>
-          <div><dt>Lifetime, <i>B</i>&thinsp;<sup>2</sup>&Sigma;<sup>+</sup> (<i>v</i>&prime; = 0)</dt><dd>25.4 &plusmn; 0.8&nbsp;ns</dd><dd><a href="https://doi.org/10.1016/0009-2614(95)01330-x">Berg <i>et al.</i>, 1996</a></dd></div>
-          <div><dt>Dissociation energy</dt><dd>5.43 &plusmn; 0.1&nbsp;eV</dd><dd><a href="https://doi.org/10.1063/1.1726255">Ehlert <i>et al.</i>, 1964</a></dd></div>
-          <div><dt><i>X</i>-state dipole moment</dt><dd class="gap">Measured, but no value in the abstract</dd><dd><a href="https://doi.org/10.1016/0009-2614(85)80379-1">Ernst <i>et al.</i>, 1985</a></dd></div>
-        </dl>
-      </div>
     </div>
+    <h3 class="lift">Selected experimental values</h3>
+    <dl class="values">
+      <div><dt>Rotational constant, <i>X</i>, <i>B</i><sub>0</sub></dt><dd>0.249759414(28)&nbsp;cm<sup>&minus;1</sup></dd><dd><a href="https://doi.org/10.1006/jmsp.1996.0019">Colarusso <i>et al.</i>, 1996</a></dd></div>
+      <div><dt>Vibrational constant, <i>X</i>, <i>Y</i><sub>10</sub> &asymp; &omega;<sub>e</sub></dt><dd>501.96496(13)&nbsp;cm<sup>&minus;1</sup></dd><dd><a href="https://doi.org/10.1006/jmsp.1996.0019">Colarusso <i>et al.</i>, 1996</a></dd></div>
+      <div><dt>Spin&ndash;rotation, <i>X</i>, &gamma;</dt><dd>74.79485&nbsp;MHz</dd><dd><a href="https://doi.org/10.1016/0022-2852(81)90422-7">Childs <i>et al.</i>, 1981</a></dd></div>
+      <div><dt>Fluorine hyperfine, <i>X</i>, <i>b</i> and <i>c</i></dt><dd>97.0834 and 30.268&nbsp;MHz</dd><dd><a href="https://doi.org/10.1016/0022-2852(81)90422-7">Childs <i>et al.</i>, 1981</a></dd></div>
+      <div><dt>Dipole moment, <i>X</i></dt><dd>3.4963(6) &plusmn; 0.0035&nbsp;D</dd><dd><a href="https://doi.org/10.1016/0009-2614(85)80379-1">Ernst <i>et al.</i>, 1985</a></dd></div>
+      <div><dt>Dipole moment, <i>A</i></dt><dd>2.064(50)&nbsp;D</dd><dd><a href="https://doi.org/10.1016/0009-2614(89)87188-x">K&auml;ndler <i>et al.</i>, 1989</a></dd></div>
+      <div><dt>Dipole moment, <i>B</i></dt><dd>0.91(4)&nbsp;D</dd><dd><a href="https://doi.org/10.1016/0009-2614(89)87188-x">K&auml;ndler <i>et al.</i>, 1989</a></dd></div>
+      <div><dt>Origin, <i>A</i>&ndash;<i>X</i> (0,0)</dt><dd>15216.596(2)&nbsp;cm<sup>&minus;1</sup></dd><dd><a href="https://doi.org/10.1006/jmsp.1993.1094">Steimle <i>et al.</i>, 1993</a></dd></div>
+      <div><dt>Spin&ndash;orbit constant, <i>A</i></dt><dd>281.459(2)&nbsp;cm<sup>&minus;1</sup></dd><dd><a href="https://doi.org/10.1006/jmsp.1993.1094">Steimle <i>et al.</i>, 1993</a></dd></div>
+      <div><dt>Term energy, <i>B</i>, <i>T</i><sub>e</sub></dt><dd>17267.4463(18)&nbsp;cm<sup>&minus;1</sup></dd><dd><a href="https://doi.org/10.1016/0301-0104(83)85123-4">Ernst and Schr&ouml;der, 1983</a></dd></div>
+      <div><dt>Lifetime, <i>A</i>&thinsp;<sup>2</sup>&Pi;<sub>1/2</sub></dt><dd>24.1(2.0)&nbsp;ns</dd><dd><a href="https://doi.org/10.1063/1.1681366">Dagdigian <i>et al.</i>, 1974</a></dd></div>
+      <div><dt>Lifetime, <i>B</i></dt><dd>25.4 &plusmn; 0.8&nbsp;ns</dd><dd><a href="https://doi.org/10.1016/0009-2614(95)01330-x">Berg <i>et al.</i>, 1996</a></dd></div>
+      <div><dt>Ionization energy</dt><dd>43698(2)&nbsp;cm<sup>&minus;1</sup></dd><dd><a href="https://doi.org/10.1016/j.jqsrt.2026.109907">Lindsey <i>et al.</i>, 2026</a></dd></div>
+      <div><dt>Dissociation energy, 298&nbsp;K</dt><dd>5.43 &plusmn; 0.1&nbsp;eV</dd><dd><a href="https://doi.org/10.1063/1.1726255">Ehlert <i>et al.</i>, 1964</a></dd></div>
+    </dl>
+    <p class="note">For <sup>88</sup>SrF where the isotopologue was resolved, in the lowest vibrational level unless noted.  <i>A</i> is a <sup>2</sup>&Pi; state and <i>B</i> a
+      <sup>2</sup>&Sigma;<sup>+</sup> state.  Uncertainties are as printed, and their meaning (1&sigma;, 2&sigma;, or 95%) differs between papers.</p>
   </section>
 
   <section id="method" class="band">
@@ -202,10 +211,8 @@
       <div>
         <h3>What to keep in mind</h3>
         <ul>
-          <li>Molecules, topics, and relevance are assigned mostly by automatic rules.  In small samples checked
-            by Claude, roughly nine in ten core papers were on topic.</li>
+          <li>This is a work in progress.  Coverage, counts, and classifications will change as the database grows and is corrected.</li>
           <li>Many papers have no openly available abstract, so counts of methods and sources are lower limits.</li>
-          <li>The database records which papers report a quantity.  It does not yet hold the values.</li>
           <li>Example summaries are written by an AI model and may contain errors.  Check the cited paper before relying on a value.</li>
         </ul>
       </div>
