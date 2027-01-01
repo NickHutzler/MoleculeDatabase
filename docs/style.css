@@ -44,7 +44,9 @@ header.band { background: var(--deep); color: #fff; display: grid; grid-template
 .lead { font-size: 18px; max-width: 60ch; margin-top: 16px; color: #e6f0fa; }
 .acronym b { color: #fff; font-weight: 750; }
 .status { margin-top: 12px; font-weight: 600; }
-.by { margin-top: 8px; font-size: 14px; color: #cfe2f5; }
+.by { margin-top: 8px; font-size: 14px; }
+.by a { color: #cfe2f5; }
+.by a:hover { color: #fff; }
 header dl { display: grid; gap: 10px; }
 header dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 header dd { font-size: clamp(26px, 3vw, 38px); line-height: 1.1; font-weight: 650; font-variant-numeric: tabular-nums; }
