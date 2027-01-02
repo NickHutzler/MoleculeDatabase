@@ -14,6 +14,7 @@
   const LISTS = {
     molecules: "Core papers that name each molecule in the title, abstract, or a source database.",
     metal: "The same count, for molecules that contain a metal atom.",
+    ligands: "Core papers on molecules with exactly one metal atom, by the polyatomic groups attached to it.  A paper counts once for each ligand, deuterated forms are included, and separate atoms, like the two in TiO\u2082, are not counted as a ligand.",
     methods: "How experiments make, cool, or hold their molecules, from words in the title and abstract of experimental core papers.  Only about 4 in 10 name a method, so these are lower limits, and one paper can count for several.",
     atoms: "Core atomic papers on each element, in any charge state: spectroscopy, laser cooling, and precision measurement.",
     authors: "Core molecular papers in this library.  This is not a ranking of the field: the collection was started from the publication lists of selected authors, who are therefore covered best.  Only the first six authors of each paper are counted, and name variants are merged only when clear."
@@ -143,7 +144,7 @@
 
   // Top 20
   const show = key => {
-    const rows = DATA.lists[key], isFormula = ["molecules", "metal"].includes(key);
+    const rows = DATA.lists[key], isFormula = ["molecules", "metal", "ligands"].includes(key);
     const label = k => isFormula ? formula(k) : key === "atoms" ? NAMES[DATA.elements.findIndex(d => d[0] === k)] : k;
     $("listnote").textContent = LISTS[key];
     $("list").className = "bars rank" + (key === "methods" || key === "authors" ? " long" : "");
